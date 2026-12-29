@@ -1,0 +1,6 @@
+{
+  "name": "Səmpişəm? Uf!",
+  "description": "Xarakterlərdən kimsə səmpişəm ilə bağlı söz deyəndə digərinin Nə?, deyənin isə Uf! dediyi əyləncəli reaksiya oyunu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

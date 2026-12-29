@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Ubuntu", "Noto Sans", system-ui, sans-serif;
+  --font-sans: "Noto Sans", "Ubuntu", system-ui, sans-serif;
+  --color-ink: #241d17;
+  --color-sand: #f6efe2;
+  --color-tea: #b84a1e;
+  --color-pomegranate: #c8332b;
+  --color-olive: #3e6b48;
+  --color-cobalt: #234c6b;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-sand);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.comic-shadow {
+  box-shadow: 0 4px 0 #241d17;
+}
+
+.comic-shadow-sm {
+  box-shadow: 0 3px 0 #241d17;
+}
+
+.comic-shadow-lg {
+  box-shadow: 0 6px 0 #241d17;
+}
+
+.comic-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #241d17;
+}
+
+@keyframes bubblePop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.84);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -3px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes characterJump {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-14px) scale(1.05) rotate(-2deg);
+  }
+  65% {
+    transform: translateY(0) scale(0.98) rotate(1.5deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes characterUf {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-6px) rotate(-3deg);
+  }
+  45% {
+    transform: translateX(6px) translateY(5px) rotate(2.5deg);
+  }
+  70% {
+    transform: translateX(-3px) translateY(6px) rotate(-1.5deg);
+  }
+  100% {
+    transform: translateY(2px) rotate(0deg);
+  }
+}
+
+@keyframes characterShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes floatScore {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -44px) scale(0.98);
+  }
+}
+
+@keyframes promptPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes stageFade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-bubble-pop {
+  animation: bubblePop 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-jump {
+  animation: characterJump 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-uf {
+  animation: characterUf 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-shake {
+  animation: characterShake 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-float-score {
+  animation: floatScore 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-prompt-pulse {
+  animation: promptPulse 900ms ease-in-out infinite;
+}
+
+.anim-stage-fade {
+  animation: stageFade 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-bubble-pop,
+  .anim-jump,
+  .anim-uf,
+  .anim-shake,
+  .anim-float-score,
+  .anim-prompt-pulse,
+  .anim-stage-fade {
+    animation: none !important;
+  }
+}
